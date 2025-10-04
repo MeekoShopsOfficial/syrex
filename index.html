@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syrex - Underground Indie Games</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1b2838;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #c7d5e0;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(to right, #171a21, #1b2838);
+      border-bottom: 1px solid #000;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-content {
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.2rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .logo:hover {
+      opacity: 0.8;
+    }
+
+    .tagline {
+      color: #66c0f4;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      padding: 4px 12px;
+      background: rgba(102, 192, 244, 0.1);
+      border-radius: 4px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-item {
+      color: #c7d5e0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: rgba(102, 192, 244, 0.1);
+      color: #66c0f4;
+    }
+
+    .nav-item.active {
+      background: rgba(168, 85, 247, 0.15);
+      color: #a855f7;
+    }
+
+    /* Search Bar */
+    .search-container {
+      flex: 1;
+      max-width: 500px;
+      margin: 0 30px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 10px 15px;
+      background: #316282;
+      border: 1px solid #000;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      background: #417a9b;
+      border-color: #66c0f4;
+    }
+
+    .search-bar::placeholder {
+      color: #8f98a0;
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1800px;
+      margin: 0 auto;
+      display: flex;
+      min-height: calc(100vh - 70px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #171a21;
+      padding: 20px 0;
+      border-right: 1px solid #000;
+      position: sticky;
+      top: 70px;
+      height: calc(100vh - 70px);
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      margin-bottom: 25px;
+    }
+
+    .sidebar-title {
+      color: #8f98a0;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      padding: 0 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .sidebar-item {
+      padding: 10px 20px;
+      color: #c7d5e0;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(102, 192, 244, 0.1);
+      color: #66c0f4;
+    }
+
+    .sidebar-item.active {
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), transparent);
+      color: #a855f7;
+      border-left: 3px solid #a855f7;
+      padding-left: 17px;
+    }
+
+    .item-count {
+      font-size: 0.8rem;
+      color: #8f98a0;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .content-header {
+      margin-bottom: 25px;
+    }
+
+    .content-title {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .content-subtitle {
+      color: #8f98a0;
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      background: #2a475e;
+      border: 1px solid #1b2838;
+      color: #c7d5e0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      background: #417a9b;
+      border-color: #66c0f4;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border-color: #a855f7;
+      color: #fff;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: #1b2838;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.2s;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-image-container {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .game-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .game-card:hover .game-image {
+      transform: scale(1.05);
+    }
+
+    .game-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+    }
+
+    .game-content {
+      padding: 15px;
+    }
+
+    .game-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .game-desc {
+      color: #8f98a0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      height: 60px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .game-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #2a475e;
+    }
+
+    .game-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #66c0f4;
+    }
+
+    .download-btn {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.05rem;
+    }
+
+    .download-btn:hover {
+      background: linear-gradient(135deg, #9333ea, #db2777);
+      transform: translateY(-1px);
+    }
+
+    .loading-indicator {
+      font-size: 0.75rem;
+      color: #66c0f4;
+      margin-top: 4px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+      overflow-y: auto;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #1b2838;
+      border: 1px solid #000;
+      border-radius: 4px;
+      padding: 0;
+      max-width: 940px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+      animation: slideUp 0.3s ease;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(0, 0, 0, 0.8);
+      border: none;
+      color: #8f98a0;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: color 0.2s;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border-radius: 4px;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    .game-detail-header {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+    }
+
+    .game-detail-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(8px) brightness(0.4);
+      transform: scale(1.1);
+    }
+
+    .game-detail-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(27, 40, 56, 0.9) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+    }
+
+    .game-detail-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .game-detail-subtitle {
+      font-size: 1.1rem;
+      color: #c7d5e0;
+      margin-bottom: 20px;
+    }
+
+    .game-detail-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-tag {
+      padding: 6px 12px;
+      background: rgba(102, 192, 244, 0.2);
+      border: 1px solid rgba(102, 192, 244, 0.4);
+      color: #66c0f4;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .game-detail-body {
+      padding: 30px;
+    }
+
+    .detail-section {
+      margin-bottom: 30px;
+    }
+
+    .detail-section-title {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 15px;
+      font-weight: 600;
+      border-bottom: 1px solid #2a475e;
+      padding-bottom: 8px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .detail-item {
+      background: #0e1419;
+      padding: 15px;
+      border-radius: 4px;
+      border: 1px solid #2a475e;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      color: #8f98a0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      color: #c7d5e0;
+      font-weight: 500;
+    }
+
+    .detail-description {
+      background: #0e1419;
+      padding: 20px;
+      border-radius: 4px;
+      border: 1px solid #2a475e;
+      line-height: 1.7;
+      color: #c7d5e0;
+    }
+
+    .download-section {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.15));
+      border-bottom: 2px solid rgba(168, 85, 247, 0.4);
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .download-info {
+      flex: 1;
+    }
+
+    .download-title {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 4px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .download-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .download-subtitle {
+      font-size: 0.85rem;
+      color: #c7d5e0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .password-badge {
+      padding: 2px 8px;
+      background: rgba(255, 191, 36, 0.2);
+      border: 1px solid rgba(255, 191, 36, 0.4);
+      color: #fbbf24;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+
+    .download-btn-large {
+      padding: 14px 35px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+    }
+
+    .download-btn-large:hover {
+      background: linear-gradient(135deg, #9333ea, #db2777);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(168, 85, 247, 0.5);
+    }
+
+    .game-detail-body {
+      padding: 30px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .link-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .link-modal.active {
+      display: flex;
+    }
+
+    .link-modal-content {
+      background: #1b2838;
+      border: 1px solid #000;
+      border-radius: 4px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    .link-modal-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 20px;
+      padding-right: 30px;
+    }
+
+    .link-container {
+      background: #0e1419;
+      border: 1px solid #2a475e;
+      border-radius: 4px;
+      padding: 15px;
+      margin-bottom: 15px;
+      word-break: break-all;
+      font-family: 'Courier New', monospace;
+      color: #66c0f4;
+      font-size: 0.9rem;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2a475e;
+      border: 1px solid #1b2838;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    .copy-btn:hover {
+      background: #417a9b;
+      border-color: #66c0f4;
+    }
+
+    .password-info {
+      text-align: center;
+      padding: 12px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 4px;
+      color: #fbbf24;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1b2838;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2a475e;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #417a9b;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 200px;
+      }
+
+      .search-container {
+        max-width: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 15px 20px;
+      }
+
+      .search-container {
+        order: 3;
+        max-width: 100%;
+        margin: 15px 0 0 0;
+        width: 100%;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .content-area {
+        padding: 20px 15px;
+      }
+
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-content {
+        max-height: 95vh;
+      }
+
+      .link-modal-content {
+        padding: 20px;
+      }
+
+      .download-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .download-btn-large {
+        width: 100%;
+        padding: 14px 20px;
+      }
+
+      .game-detail-title {
+        font-size: 1.8rem;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #8f98a0;
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    .empty-state-text {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .empty-state-subtext {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo-section">
+        <h1 class="logo">SYREX</h1>
+        <span class="tagline">Underground Indie</span>
+      </div>
+     
+      <div class="search-container">
+        <input
+          type="text"
+          class="search-bar"
+          id="searchBar"
+          placeholder="Search games..."
+          oninput="filterGames()"
+        />
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-item active" onclick="setCategory('all')">Store</a>
+        <a class="nav-item" onclick="setCategory('popular')">Popular</a>
+        <a class="nav-item" onclick="setCategory('new')">New</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Browse</div>
+        <div class="sidebar-item active" onclick="setCategory('all')">
+          <span>All Games</span>
+          <span class="item-count" id="allCount">0</span>
+        </div>
+        <div class="sidebar-item" onclick="setCategory('action')">
+          <span>Action</span>
+          <span class="item-count" id="actionCount">0</span>
+        </div>
+        <div class="sidebar-item" onclick="setCategory('indie')">
+          <span>Indie</span>
+          <span class="item-count" id="indieCount">0</span>
+        </div>
+        <div class="sidebar-item" onclick="setCategory('adventure')">
+          <span>Adventure</span>
+          <span class="item-count" id="adventureCount">0</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Filters</div>
+        <div class="sidebar-item" onclick="toggleFilter('exclusive')">
+          <span>Syrex Exclusive</span>
+        </div>
+        <div class="sidebar-item" onclick="toggleFilter('recent')">
+          <span>Recently Added</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="content-header">
+        <h2 class="content-title" id="contentTitle">All Games</h2>
+        <p class="content-subtitle" id="contentSubtitle">Browse our collection of underground indie games</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setSortBy('featured')">Featured</button>
+        <button class="filter-btn" onclick="setSortBy('name')">Name</button>
+        <button class="filter-btn" onclick="setSortBy('recent')">Recently Added</button>
+      </div>
+
+      <div class="games-grid" id="gamesContainer"></div>
+    </main>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      
+      <div class="download-section">
+        <div class="download-info">
+          <div class="download-title">
+            <span>Ready to Download</span>
+            <span class="download-badge">Free</span>
+          </div>
+          <div class="download-subtitle">
+            <span>Password:</span>
+            <span class="password-badge">syrex</span>
+          </div>
+        </div>
+        <button class="download-btn-large" onclick="showLinkModal()">Download Now</button>
+      </div>
+      
+      <div class="game-detail-header">
+        <img id="detailBg" class="game-detail-bg" src="" alt="">
+        <div class="game-detail-overlay">
+          <h1 class="game-detail-title" id="detailTitle">Loading...</h1>
+          <p class="game-detail-subtitle" id="detailSubtitle">Fetching game information...</p>
+          <div class="game-detail-tags" id="detailTags"></div>
+        </div>
+      </div>
+
+      <div class="game-detail-body">
+        <div class="detail-section">
+          <h2 class="detail-section-title">About This Game</h2>
+          <div class="detail-description" id="detailDescription">Loading description...</div>
+        </div>
+
+        <div class="detail-section">
+          <h2 class="detail-section-title">Game Information</h2>
+          <div class="detail-grid" id="detailGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="link-modal" id="linkModal">
+    <div class="link-modal-content">
+      <button class="modal-close" onclick="closeLinkModal()">×</button>
+      <h2 class="link-modal-title" id="linkModalTitle">Download Link</h2>
+      <div class="link-container" id="linkContainer"></div>
+      <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+      <div class="password-info">Password: syrex</div>
+    </div>
+  </div>
+
+  <script>
+    const games = [
+      {
+        appId: 3164500,
+        category: 'action',
+        exclusive: false,
+        fallback: {
+          title: "Schedule 1",
+          desc: "From small-time dope pusher to kingpin in the grungy city of Hyland Point.",
+          link: "https://gofile.io/d/RDdqpe"
+        }
+      },
+      {
+        appId: 268910,
+        category: 'action',
+        exclusive: false,
+        fallback: {
+          title: "Cuphead",
+          desc: "A classic run and gun action game heavily focused on boss battles.",
+          link: "https://gofile.io/d/xmo0BP"
+        }
+      },
+      {
+        appId: 2533600,
+        category: 'action',
+        exclusive: false,
+        fallback: {
+          title: "Bloodthief",
+          desc: "A dark and immersive adventure experience.",
+          link: "https://gofile.io/d/y5j5bZ"
+        }
+      },
+      {
+        appId: 264710,
+        category: 'adventure',
+        exclusive: false,
+        fallback: {
+          title: "Subnautica",
+          desc: "Descend into the depths of an alien underwater world filled with wonder and peril.",
+          link: "https://gofile.io/d/RwEWeZ"
+        }
+      },
+
+    ];
+
+    let currentLink = '';
+    let currentCategory = 'all';
+    let currentSort = 'featured';
+    let searchQuery = '';
+    let activeFilters = [];
+    let currentGameData = null;
+
+    function openModal(game) {
+      currentGameData = game;
+      document.getElementById('modal').classList.add('active');
+      
+      // Set initial data
+      document.getElementById('detailTitle').textContent = game.fallback.title;
+      document.getElementById('detailSubtitle').textContent = game.fallback.desc;
+      document.getElementById('detailDescription').textContent = game.fallback.desc;
+      document.getElementById('detailBg').src = game.appId 
+        ? `https://cdn.akamai.steamstatic.com/steam/apps/${game.appId}/header.jpg`
+        : '';
+
+      // Clear previous data
+      document.getElementById('detailTags').innerHTML = '';
+      document.getElementById('detailGrid').innerHTML = '<div class="detail-item" style="grid-column: 1 / -1; text-align: center; color: #8f98a0;">Loading game details...</div>';
+
+      // Fetch detailed info if appId exists
+      if (game.appId) {
+        fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(`https://store.steampowered.com/api/appdetails?appids=${game.appId}`)}`)
+          .then(res => res.json())
+          .then(proxyData => {
+            const data = JSON.parse(proxyData.contents);
+            if (data[game.appId] && data[game.appId].success && data[game.appId].data) {
+              const info = data[game.appId].data;
+              
+              // Update title and description
+              document.getElementById('detailTitle').textContent = info.name || game.fallback.title;
+              document.getElementById('detailSubtitle').textContent = info.short_description || game.fallback.desc;
+              document.getElementById('detailDescription').innerHTML = info.detailed_description || info.short_description || game.fallback.desc;
+              
+              // Update tags
+              const tagsContainer = document.getElementById('detailTags');
+              tagsContainer.innerHTML = '';
+              if (info.genres && info.genres.length > 0) {
+                info.genres.slice(0, 4).forEach(genre => {
+                  const tag = document.createElement('span');
+                  tag.className = 'detail-tag';
+                  tag.textContent = genre.description;
+                  tagsContainer.appendChild(tag);
+                });
+              }
+
+              // Build info grid
+              const gridHTML = [];
+              
+              if (game.appId) {
+                gridHTML.push(`
+                  <div class="detail-item">
+                    <div class="detail-label">App ID</div>
+                    <div class="detail-value">${game.appId}</div>
+                  </div>
+                `);
+              }
+
+              gridHTML.push(`
+                <div class="detail-item">
+                  <div class="detail-label">App Type</div>
+                  <div class="detail-value">${info.type || 'Game'}</div>
+                </div>
+              `);
+
+              if (info.genres && info.genres.length > 0) {
+                gridHTML.push(`
+                  <div class="detail-item">
+                    <div class="detail-label">Game Genre</div>
+                    <div class="detail-value">${info.genres.map(g => g.description).join(', ')}</div>
+                  </div>
+                `);
+              }
+
+              if (info.developers && info.developers.length > 0) {
+                gridHTML.push(`
+                  <div class="detail-item">
+                    <div class="detail-label">Developer</div>
+                    <div class="detail-value">${info.developers.join(', ')}</div>
+                  </div>
+                `);
+              }
+
+              if (info.publishers && info.publishers.length > 0) {
+                gridHTML.push(`
+                  <div class="detail-item">
+                    <div class="detail-label">Publisher</div>
+                    <div class="detail-value">${info.publishers.join(', ')}</div>
+                  </div>
+                `);
+              }
+
+              if (info.release_date && info.release_date.date) {
+                gridHTML.push(`
+                  <div class="detail-item">
+                    <div class="detail-label">Release Date</div>
+                    <div class="detail-value">${info.release_date.date}</div>
+                  </div>
+                `);
+              }
+
+              if (info.platforms) {
+                const platforms = [];
+                if (info.platforms.windows) platforms.push('Windows');
+                if (info.platforms.mac) platforms.push('Mac');
+                if (info.platforms.linux) platforms.push('Linux');
+                if (platforms.length > 0) {
+                  gridHTML.push(`
+                    <div class="detail-item">
+                      <div class="detail-label">Supported Systems</div>
+                      <div class="detail-value">${platforms.join(', ')}</div>
+                    </div>
+                  `);
+                }
+              }
+
+              if (info.categories && info.categories.length > 0) {
+                gridHTML.push(`
+                  <div class="detail-item">
+                    <div class="detail-label">Features</div>
+                    <div class="detail-value">${info.categories.slice(0, 3).map(c => c.description).join(', ')}</div>
+                  </div>
+                `);
+              }
+
+              document.getElementById('detailGrid').innerHTML = gridHTML.join('');
+            } else {
+              // API returned but no data
+              showBasicInfo(game);
+            }
+          })
+          .catch(err => {
+            // API call failed, show basic info
+            showBasicInfo(game);
+          });
+      } else {
+        // No appId, show basic info
+        showBasicInfo(game);
+      }
+    }
+
+    function showBasicInfo(game) {
+      document.getElementById('detailGrid').innerHTML = `
+        <div class="detail-item">
+          <div class="detail-label">App ID</div>
+          <div class="detail-value">${game.appId || 'N/A'}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Category</div>
+          <div class="detail-value">${game.category}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Status</div>
+          <div class="detail-value">${game.exclusive ? 'Syrex Exclusive' : 'Available'}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Type</div>
+          <div class="detail-value">Game</div>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function showLinkModal() {
+      if (currentGameData) {
+        currentLink = currentGameData.fallback.link;
+        document.getElementById('linkModalTitle').textContent = currentGameData.fallback.title;
+        document.getElementById('linkContainer').textContent = currentLink;
+        document.getElementById('linkModal').classList.add('active');
+      }
+    }
+
+    function closeLinkModal() {
+      document.getElementById('linkModal').classList.remove('active');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(currentLink).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.background = '#5c7e10';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+        }, 2000);
+      });
+    }
+
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+
+    document.getElementById('linkModal').addEventListener('click', (e) => {
+      if (e.target.id === 'linkModal') closeLinkModal();
+    });
+
+    function createCard(game) {
+      const card = document.createElement("div");
+      card.className = "game-card";
+      card.onclick = () => openModal(game);
+
+      const imageContainer = document.createElement("div");
+      imageContainer.className = "game-image-container";
+
+      const img = document.createElement("img");
+      img.className = "game-image";
+      img.src = game.appId
+        ? `https://cdn.akamai.steamstatic.com/steam/apps/${game.appId}/header.jpg`
+        : "https://via.placeholder.com/600x200/1b2838/66c0f4?text=Indie+Game";
+      img.alt = game.fallback.title;
+      img.onerror = () => {
+        img.src = "https://via.placeholder.com/600x200/1b2838/66c0f4?text=" + encodeURIComponent(game.fallback.title);
+      };
+
+      imageContainer.appendChild(img);
+
+      if (game.exclusive) {
+        const badge = document.createElement("div");
+        badge.className = "game-badge";
+        badge.textContent = "Exclusive";
+        imageContainer.appendChild(badge);
+      }
+
+      const content = document.createElement("div");
+      content.className = "game-content";
+
+      const title = document.createElement("h3");
+      title.className = "game-title";
+      title.textContent = game.fallback.title;
+
+      const desc = document.createElement("p");
+      desc.className = "game-desc";
+      desc.textContent = game.fallback.desc;
+
+      const loading = document.createElement("div");
+      loading.className = "loading-indicator";
+      loading.textContent = "Loading details...";
+      loading.style.display = 'none';
+
+      const footer = document.createElement("div");
+      footer.className = "game-footer";
+
+      const price = document.createElement("div");
+      price.className = "game-price";
+      price.textContent = "Free";
+
+      const btn = document.createElement("button");
+      btn.className = "download-btn";
+      btn.textContent = "Download";
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        openModal(game);
+      };
+
+      footer.appendChild(price);
+      footer.appendChild(btn);
+
+      content.appendChild(title);
+      content.appendChild(desc);
+      if (game.appId) content.appendChild(loading);
+      content.appendChild(footer);
+
+      card.appendChild(imageContainer);
+      card.appendChild(content);
+
+      return { card, title, desc, loading };
+    }
+
+    function setCategory(category) {
+      currentCategory = category;
+     
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      const titles = {
+        'all': 'All Games',
+        'action': 'Action Games',
+        'indie': 'Indie Games',
+        'adventure': 'Adventure Games',
+        'popular': 'Popular Games',
+        'new': 'New Releases'
+      };
+      document.getElementById('contentTitle').textContent = titles[category] || 'All Games';
+
+      renderGames();
+    }
+
+    function setSortBy(sort) {
+      currentSort = sort;
+     
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      renderGames();
+    }
+
+    function toggleFilter(filter) {
+      const index = activeFilters.indexOf(filter);
+      if (index > -1) {
+        activeFilters.splice(index, 1);
+        event.target.classList.remove('active');
+      } else {
+        activeFilters.push(filter);
+        event.target.classList.add('active');
+      }
+      renderGames();
+    }
+
+    function filterGames() {
+      searchQuery = document.getElementById('searchBar').value.toLowerCase();
+      renderGames();
+    }
+
+    function renderGames() {
+      const container = document.getElementById("gamesContainer");
+      container.innerHTML = '';
+
+      let filteredGames = games.filter(game => {
+        if (currentCategory !== 'all' && game.category !== currentCategory) {
+          return false;
+        }
+
+        if (searchQuery && !game.fallback.title.toLowerCase().includes(searchQuery) &&
+            !game.fallback.desc.toLowerCase().includes(searchQuery)) {
+          return false;
+        }
+
+        if (activeFilters.includes('exclusive') && !game.exclusive) {
+          return false;
+        }
+
+        return true;
+      });
+
+      if (currentSort === 'name') {
+        filteredGames.sort((a, b) => a.fallback.title.localeCompare(b.fallback.title));
+      }
+
+      document.getElementById('allCount').textContent = games.length;
+      document.getElementById('actionCount').textContent = games.filter(g => g.category === 'action').length;
+      document.getElementById('indieCount').textContent = games.filter(g => g.category === 'indie').length;
+      document.getElementById('adventureCount').textContent = games.filter(g => g.category === 'adventure').length;
+
+      if (filteredGames.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🎮</div>
+            <div class="empty-state-text">No games found</div>
+            <div class="empty-state-subtext">Try adjusting your filters or search query</div>
+          </div>
+        `;
+        return;
+      }
+
+      filteredGames.forEach(game => {
+        const { card, title, desc, loading } = createCard(game);
+        container.appendChild(card);
+
+        if (game.appId) {
+          // Immediately hide loading
+          if (loading) loading.style.display = 'none';
+          
+          fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(`https://store.steampowered.com/api/appdetails?appids=${game.appId}`)}`)
+            .then(res => res.json())
+            .then(proxyData => {
+              const data = JSON.parse(proxyData.contents);
+              if (data[game.appId] && data[game.appId].success && data[game.appId].data) {
+                const info = data[game.appId].data;
+                title.textContent = info.name || game.fallback.title;
+               
+                const shortDesc = info.short_description || game.fallback.desc;
+                desc.textContent = shortDesc.length > 120
+                  ? shortDesc.substring(0, 120) + '...'
+                  : shortDesc;
+              }
+            })
+            .catch(() => {});
+        }
+      });
+    }
+
+    renderGames();
+  </script>
+</body>
+</html>
